@@ -8,12 +8,14 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import morningentree.morphe.patches.momentum.shared.disablePairipLicenseCheckPatch
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import morningentree.morphe.patches.all.detection.pairip.disablePairipPatch
+import morningentree.morphe.util.getReference
 
 @Suppress("unused")
 val enablePremiumPatch = bytecodePatch(
     name = "Enable Premium",
-    description = "Unlocks Momentum Plus by forcing the RevenueCat \"plus\" entitlement check to true.",
+    description = "Unlocks Momentum Plus by forcing the RevenueCat \"plus\" entitlement check and app-wide Plus state true.",
 ) {
     compatibleWith(
         Compatibility(
@@ -24,14 +26,9 @@ val enablePremiumPatch = bytecodePatch(
         ),
     )
 
-    // Pairip's license check runs in attachBaseContext and blocks the re-signed APK at launch.
-    dependsOn(disablePairipLicenseCheckPatch)
+    dependsOn(disablePairipPatch)
 
     execute {
-        // IsPlusEntitlementFingerprint matches the suspend method that reads the CustomerInfo
-        // entitlements map for the "plus" entitlement (obfuscated La60;->b in 1.9.2). The
-        // sibling boolean gate (La60;->a) invokes it and returns Boolean based on the Active
-        // result; force that sibling to always return Boolean.TRUE.
         val entitlementMethod = IsPlusEntitlementFingerprint.method
         val classType = entitlementMethod.definingClass
         val entitlementMethodName = entitlementMethod.name
@@ -67,5 +64,36 @@ val enablePremiumPatch = bytecodePatch(
         if (!patched) {
             throw PatchException("Momentum premium gate (sibling of ${classType}->$entitlementMethodName) not found.")
         }
+
+        var statePatched = false
+        classDefForEach { classDef ->
+            if (statePatched) return@classDefForEach
+
+            val isMainAppState = classDef.methods.any { method ->
+                method.name == "toString" &&
+                    method.instructionsOrNull?.any {
+                        it.getReference<StringReference>()?.string == "MainAppState(isOnboardingDone="
+                    } == true
+            }
+            if (!isMainAppState) return@classDefForEach
+
+            for (method in mutableClassDefBy(classDef).methods) {
+                if (method.name != "<init>" || method.parameterTypes.size != 4) continue
+                val params = method.parameterTypes.map { it.toString() }
+                if (params[0] != "Z" || params[2] != "Z" || params[3] != "Z") continue
+
+                val implementation = method.implementation!!
+                val plusRegister = implementation.registerCount - method.parameterTypes.size + 2
+                val const = if (plusRegister < 16) "const/4" else "const/16"
+                method.addInstructions(0, "$const v$plusRegister, 0x1")
+                statePatched = true
+                break
+            }
+        }
+
+        if (!statePatched) {
+            throw PatchException("Momentum: MainAppState constructor (isPlusUser flag) not found.")
+        }
     }
 }
+
