@@ -5,6 +5,7 @@
 
 package morningentree.morphe.patches.shared.misc.pairip.native
 
+import app.morphe.patcher.patch.ResourcePatchContext
 import org.scijava.nativelib.NativeLoader
 import java.io.File
 import java.io.FileOutputStream
@@ -12,12 +13,10 @@ import java.io.FileOutputStream
 const val NATIVE_DIR_PREFIX = "pairip/native"
 
 object CrossEnvNativeLoader {
-    fun load(libName: String) {
+    fun load(libName: String, context: ResourcePatchContext) {
         val isAndroid = System.getProperty("java.vendor")?.contains("Android", ignoreCase = true) == true
         if (isAndroid) {
-            // On Android java.io.tmpdir is the app's writable cache dir.
-            val workDir = File(System.getProperty("java.io.tmpdir") ?: ".")
-            AndroidLoader.load(libName, workDir)
+            AndroidLoader.load(libName, context.fileWorkspace)
         } else {
             DesktopLoader.load(libName)
         }

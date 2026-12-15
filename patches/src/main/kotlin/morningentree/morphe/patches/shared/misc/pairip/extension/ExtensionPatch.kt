@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction21c
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import morningentree.morphe.util.getReference
 
 
 internal fun getExtensionPatch(appName: String) = bytecodePatch {
@@ -30,7 +31,7 @@ internal fun getExtensionPatch(appName: String) = bytecodePatch {
                 val instr = method.getInstruction(i) as? Instruction21c
                 if (instr == null || instr.opcode != Opcode.SPUT_OBJECT) continue
 
-                val field = instr.reference as? FieldReference
+                val field = instr.getReference<FieldReference>()
                 if (field != null && field.definingClass.contains("__HYPHEN__")) {
                     val fixedClassName = field.definingClass.replace("__HYPHEN__", "-")
                     method.replaceInstruction(

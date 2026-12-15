@@ -58,7 +58,7 @@ internal fun getNativeLibsPatch(app: String) = rawResourcePatch {
 
                 // fix GOT
                 if (!data.relocations.isNullOrEmpty()) {
-                    ElfPatcher.init()
+                    ElfPatcher.init(this)
                     val result =
                         ElfPatcher.patch(lib.path, data.relocations.toTypedArray())
                     if (!result)

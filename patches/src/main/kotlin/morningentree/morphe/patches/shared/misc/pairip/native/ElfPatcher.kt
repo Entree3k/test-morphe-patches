@@ -5,14 +5,16 @@
 
 package morningentree.morphe.patches.shared.misc.pairip.native
 
+import app.morphe.patcher.patch.ResourcePatchContext
+
 object ElfPatcher {
     @Volatile
     private var initialized = false
 
-    fun init() {
+    fun init(context: ResourcePatchContext) {
         synchronized(this) {
             if (!initialized) {
-                CrossEnvNativeLoader.load("elf_jni_patcher")
+                CrossEnvNativeLoader.load("elf_jni_patcher", context)
                 initialized = true
             }
         }
