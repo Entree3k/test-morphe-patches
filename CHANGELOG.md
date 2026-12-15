@@ -1,3 +1,9 @@
+## [1.84.0](https://github.com/Entree3k/test-morphe-patches/compare/v1.83.0...v1.84.0) (2026-12-15)
+
+### ✨ New Features
+
+* update ([4b64247](https://github.com/Entree3k/test-morphe-patches/commit/4b642475ad7bb8845ae5149bf79af99f895314ca))
+
 ## [1.83.0](https://github.com/Entree3k/test-morphe-patches/compare/v1.82.0...v1.83.0) (2026-12-15)
 
 ### ✨ New Features
