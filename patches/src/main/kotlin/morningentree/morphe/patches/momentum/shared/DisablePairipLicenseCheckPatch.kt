@@ -5,17 +5,17 @@ import app.morphe.patcher.patch.bytecodePatch
 import java.util.logging.Logger
 
 /**
- * Dependency patch (no [name] → always runs when a dependent patch is selected).
+ * Dependency patch (no [name] - always runs when a dependent patch is selected).
  *
  * Momentum is wrapped by Pairip. Its Application ([com.pairip.application.Application]) runs, from
  * `attachBaseContext`, before any app code:
  *
  *     invoke-static {p1}, Lcom/pairip/licensecheck/LicenseClient;->checkLicense(Landroid/content/Context;)V
  *
- * On a sideloaded / re-signed APK the Play license verification fails and Pairip launches
- * `LicenseActivity` with an error, blocking the app at launch. We neutralise it by making the static
- * `checkLicense` return immediately. This is the licensecheck variant only (no `com.pairip.SignatureCheck`
- * in this build); it does NOT bypass Play Integrity attestation or pairipcore virtualization.
+ * On a sideloaded / re-signed APK the Play license verification fails and Pairip can block the
+ * app with LicenseActivity. We neutralize it by making the static `checkLicense` return
+ * immediately. This is the licensecheck variant only (no `com.pairip.SignatureCheck` in this
+ * build); it does not bypass Play Integrity attestation or pairipcore virtualization.
  */
 @Suppress("unused")
 val disablePairipLicenseCheckPatch = bytecodePatch(

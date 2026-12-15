@@ -20,7 +20,7 @@ val enablePremiumPatch = bytecodePatch(
             name = "Momentum",
             packageName = "shub39.momentum.play",
             appIconColor = 0xE0553F,
-            targets = listOf(AppTarget("1.8.3-play")),
+            targets = listOf(AppTarget("1.9.2-play")),
         ),
     )
 
@@ -28,11 +28,10 @@ val enablePremiumPatch = bytecodePatch(
     dependsOn(disablePairipLicenseCheckPatch)
 
     execute {
-        // IsPlusEntitlementFingerprint matches `cy.b(Continuation)` — the suspend method that reads
-        // customerInfo.entitlements.getAll().get("plus").isActive() and returns a sealed result.
-        // The boolean gate the app actually consumes is the sibling `cy.a(Continuation)`, which calls
-        // `b` and returns `Boolean.valueOf(result instanceof <active>)`. `b` is only ever called by
-        // `a`, so forcing `a` to return Boolean.TRUE unlocks every premium consumer.
+        // IsPlusEntitlementFingerprint matches the suspend method that reads the CustomerInfo
+        // entitlements map for the "plus" entitlement (obfuscated La60;->b in 1.9.2). The
+        // sibling boolean gate (La60;->a) invokes it and returns Boolean based on the Active
+        // result; force that sibling to always return Boolean.TRUE.
         val entitlementMethod = IsPlusEntitlementFingerprint.method
         val classType = entitlementMethod.definingClass
         val entitlementMethodName = entitlementMethod.name
@@ -46,7 +45,6 @@ val enablePremiumPatch = bytecodePatch(
                     method.name != entitlementMethodName &&
                         method.returnType == "Ljava/lang/Object;" &&
                         method.parameterTypes.size == 1 &&
-                        // the sibling boolean gate `a` is the one that invokes `b`
                         method.instructionsOrNull?.any { instruction ->
                             val reference = (instruction as? ReferenceInstruction)?.reference
                             reference is MethodReference &&

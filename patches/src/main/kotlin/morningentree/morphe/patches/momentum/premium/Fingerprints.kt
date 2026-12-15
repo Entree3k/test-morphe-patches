@@ -1,27 +1,18 @@
 package morningentree.morphe.patches.momentum.premium
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.string
 
 /**
- * Momentum's RevenueCat premium repository method (obfuscated `cy.b`). It fetches the
- * `CustomerInfo`, reads `entitlements.getAll().get("plus").isActive()` and returns a sealed result
- * (active / not / error). The sibling boolean gate (`cy.a`) calls this and returns
- * `result instanceof <active>` — that is what the app's premium checks consume.
+ * Momentum's RevenueCat premium repository method. In 1.9.2 the RevenueCat SDK classes are
+ * obfuscated, so anchor on the stable entitlement id "plus" and the method shape instead of
+ * SDK class names: this is the suspend method returning Object, taking one object parameter,
+ * and looking up `"plus"` in the entitlements map.
  *
- * Anchored on the never-obfuscated RevenueCat SDK calls + the stable entitlement id "plus" (which
- * appears in exactly one method in the whole app). Filters are in instruction order.
- *
- * See phi-launcher-premium-findings.md / momentum notes.
+ * The sibling boolean gate (`a(Continuation)`) calls this method and exposes the result to the
+ * app's premium consumers - forcing that gate to return Boolean.TRUE unlocks every consumer.
  */
 internal object IsPlusEntitlementFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("L"),
-    filters = listOf(
-        methodCall(definingClass = "Lcom/revenuecat/purchases/CustomerInfo;", name = "getEntitlements"),
-        methodCall(definingClass = "Lcom/revenuecat/purchases/EntitlementInfos;", name = "getAll"),
-        string("plus"),
-        methodCall(definingClass = "Lcom/revenuecat/purchases/EntitlementInfo;", name = "isActive"),
-    ),
+    strings = listOf("plus"),
 )

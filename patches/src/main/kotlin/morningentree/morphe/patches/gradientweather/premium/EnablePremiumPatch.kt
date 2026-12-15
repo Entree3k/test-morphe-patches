@@ -16,7 +16,7 @@ import java.util.logging.Logger
 
 @Suppress("unused")
 val enablePremiumPatch = bytecodePatch(
-    name = "Enable Premium (dev)",
+    name = "Enable Premium",
     description = "Unlocks Gradient Weather Premium. Use With Spoof Install Source",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
