@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.82.0",
+  "version": "1.85.0",
   "patches": [
     {
       "name": "Always incognito mode",
@@ -296,6 +296,60 @@
     },
     {
       "name": "Enable Premium",
+      "description": "Unlocks Premium",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ru.execbit.aiolauncher",
+          "name": "AIO Launcher",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#263238",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "7.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable Premium",
+      "description": "Unlocks Droplert Premium",
+      "default": true,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.shahzaman.pricetracker",
+          "name": "Droplert",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#DE5C53",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.7.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable Premium",
       "description": "Unlocks DynamicSpot premium",
       "default": true,
       "dependencies": [
@@ -338,6 +392,34 @@
           "targets": [
             {
               "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable Premium",
+      "description": "Unlocks Gradient Weather Premium. Use With Spoof Install Source",
+      "default": true,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.subtlesignals.gradientweather",
+          "name": "Gradient Weather",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#6C7BFF",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.3.6",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -407,7 +489,33 @@
     },
     {
       "name": "Enable Premium",
-      "description": "Unlocks Momentum Plus by forcing the RevenueCat \"plus\" entitlement check to true.",
+      "description": "Unlocks MacroDroid Pro, Use With Spoof App Signature",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.arlosoft.macrodroid",
+          "name": "MacroDroid",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#20334D",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.65.9",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable Premium",
+      "description": "Unlocks Momentum Plus by forcing the RevenueCat \"plus\" entitlement check and app-wide Plus state true.",
       "default": true,
       "dependencies": [
         "BytecodePatch"
@@ -422,7 +530,7 @@
           "signatures": null,
           "targets": [
             {
-              "version": "1.8.3-play",
+              "version": "1.9.2-play",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -552,23 +660,37 @@
       "options": []
     },
     {
-      "name": "Enable Premium (dev)",
-      "description": "Unlocks Gradient Weather Premium. Use With Spoof Install Source",
+      "name": "Enable Pro",
+      "description": "Unlocks Fylo File Manager Pro",
       "default": true,
       "dependencies": [
         "BytecodePatch"
       ],
       "compatiblePackages": [
         {
-          "packageName": "com.subtlesignals.gradientweather",
-          "name": "Gradient Weather",
+          "packageName": "com.aeroloom.fylofilemanager",
+          "name": "Fylo - File Manager",
           "description": null,
           "apkFileType": null,
-          "appIconColor": "#6C7BFF",
+          "appIconColor": "#3DDC84",
           "signatures": null,
           "targets": [
             {
-              "version": "1.2.0",
+              "version": "1.9",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.9",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -581,22 +703,22 @@
     },
     {
       "name": "Enable Pro",
-      "description": "Unlocks Fylo File Manager Pro",
+      "description": "Enables Pro features.",
       "default": true,
       "dependencies": [
         "BytecodePatch"
       ],
       "compatiblePackages": [
         {
-          "packageName": "com.aeroloom.fylofilemanager",
-          "name": "Fylo — File Manager",
+          "packageName": "ginlemon.flowerfree",
+          "name": "Smart Launcher",
           "description": null,
           "apkFileType": null,
-          "appIconColor": "#3DDC84",
+          "appIconColor": "#000000",
           "signatures": null,
           "targets": [
             {
-              "version": "2.1",
+              "version": "6.6 build 029",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1233,6 +1355,32 @@
           "targets": [
             {
               "version": "6.5.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Photok Pro",
+      "description": "Unlocks Photok Pro features.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "dev.leonlatsch.photok",
+          "name": "Photok",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#3F51B5",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.11.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
