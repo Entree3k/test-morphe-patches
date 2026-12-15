@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.82.0",
+  "version": "1.83.0",
   "patches": [
     {
       "name": "Always incognito mode",
@@ -1233,6 +1233,32 @@
           "targets": [
             {
               "version": "6.5.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Photok Pro",
+      "description": "Unlocks Photok Pro features.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "dev.leonlatsch.photok",
+          "name": "Photok",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#3F51B5",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.11.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

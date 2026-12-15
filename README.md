@@ -9,7 +9,7 @@ Patches for apps I like.
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.82.0](https://github.com/Entree3k/test-morphe-patches/releases/tag/v1.82.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;38 patches total
+> **[v1.83.0](https://github.com/Entree3k/test-morphe-patches/releases/tag/v1.83.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;39 patches total
 <details open>
 <summary>📦 Gboard&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -218,6 +218,21 @@ Patches for apps I like.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Unlock All Cameras](#unlock-all-cameras) | Unlocks every OldRoll camera and lifetime Pro, spoofs the app's signature/license verdict to "genuine", and disables the modified-app (anti-piracy) popup that otherwise closes the re-signed build on launch. |  |
+
+</details>
+
+<details open>
+<summary>📦 Photok&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.11.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Photok Pro](#unlock-photok-pro) | Unlocks Photok Pro features. |  |
 
 </details>
 
