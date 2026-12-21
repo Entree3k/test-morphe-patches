@@ -9,7 +9,62 @@ Patches for apps I like.
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.82.0](https://github.com/Entree3k/test-morphe-patches/releases/tag/v1.82.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;38 patches total
+> **[v1.87.0](https://github.com/Entree3k/test-morphe-patches/releases/tag/v1.87.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;68 patches total
+<details open>
+<summary>📦 Ground News&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 5.2.0 | 5.3.0 |
+| :---: | :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [AMOLED dark theme](#amoled-dark-theme) | Replaces the dark theme background with pure black. |  |
+| [Disable tracking](#disable-tracking) | Stops usage analytics and crash reporting. |  |
+| [Remove article ads](#remove-article-ads) | Blocks advertising hosts in the in-app article browser. |  |
+| [Remove promotions](#remove-promotions) | Removes subscription promotions from the main screen. |  |
+| [Unlock premium](#unlock-premium) | Unlocks premium features. |  |
+
+</details>
+
+<details open>
+<summary>📦 Showly&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.72.0 | 3.73.0 |
+| :---: | :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [AMOLED dark theme](#amoled-dark-theme) | Replaces the dark theme background with pure black. |  |
+| [Disable analytics](#disable-analytics) | Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, Qonversion crash reports and Facebook attribution, advertising ID and install referrer collection, and Play Store update checks. Drops the permission to change network state. |  |
+| [Unlock premium](#unlock-premium) | Unlocks ad removal, light theme, custom images, list view types, quick ratings, transparent widgets, and the News feed. |  |
+
+</details>
+
+<details open>
+<summary>📦 Wattpad&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 11.44.0 | 11.45.0 |
+| :---: | :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [AMOLED dark theme](#amoled-dark-theme) | Replaces the dark theme background with pure black. |  |
+| [Disable tracking](#disable-tracking) | Stops Crashlytics, Firebase Sessions, AppsFlyer, comScore and Play Billing logging from collecting usage data. |  |
+| [GmsCore support](#gmscore-support) | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |  |
+| [Hide ads](#hide-ads) | Hides ads in the library, story pages, reader and comments. Rewarded videos for coins still play. |  |
+| [Unlock premium](#unlock-premium) | Unlocks Premium+ with unlimited offline stories, reading themes and no interstitials in the reader. Paid stories still cost coins. |  |
+
+</details>
+
 <details open>
 <summary>📦 Gboard&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -23,6 +78,63 @@ Patches for apps I like.
 | [Network privacy](#network-privacy) | Controls what Gboard is allowed to talk to. Choose a network level: block core telemetry, block ads & telemetry more aggressively (all typing features still work), or block all internet access. | • Network level<br>• Wildcard blocking |
 | [Remove promotional banners](#remove-promotional-banners) | Hides Gboard's in-keyboard promotional / "try this feature" banners by forcing their promo flags off. Does not disable the underlying features, only their nag banners. |  |
 | [Toggle feature flags](#toggle-feature-flags) | Turn Gboard features on with individual switches. Each switch maps to a Gboard feature flag; flip it on to enable that feature. Unknown or already-default flags are skipped safely. | • Email suggestions (from device accounts)<br>• Android Autofill in keyboard<br>• Number row<br>• Fast access bar (symbols row)<br>• Grammar checker<br>• Multilingual typing<br>• Settings search<br>• AI writing tools<br>• Emojify (text to emoji)<br>• Semantic emoji search<br>• Proactive Emoji Kitchen<br>• Expression moment stickers<br>• Sticker predictions while typing<br>• Dynamic art stickers<br>• Trending GIFs<br>• Text conversion (CJK)<br>• Split keyboard (large tablet)<br>• Custom flags to enable (advanced)<br>• Custom flags to disable (advanced) |
+
+</details>
+
+<details open>
+<summary>📦 Action Launcher&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable telemetry](#disable-telemetry) | Disables crash reporting. |  |
+| [Enable Premium](#enable-premium) | Unlocks the Plus features. |  |
+
+</details>
+
+<details open>
+<summary>📦 Niagara Launcher&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.16.40 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable telemetry](#disable-telemetry) | Disables analytics, tracking and crash reporting. |  |
+| [Enable Premium](#enable-premium) | Unlocks Niagara Pro and skips the 7-day trial prompt. |  |
+
+</details>
+
+<details open>
+<summary>📦 AIO Launcher&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 7.6.4 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Enable Premium](#enable-premium) | Unlocks Premium |  |
+
+</details>
+
+<details open>
+<summary>📦 Droplert&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.7.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Enable Premium](#enable-premium) | Unlocks Droplert Premium |  |
 
 </details>
 
@@ -57,6 +169,21 @@ Patches for apps I like.
 </details>
 
 <details open>
+<summary>📦 Gradient Weather&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.3.6 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Enable Premium](#enable-premium) | Unlocks Gradient Weather Premium. Use With Spoof Install Source |  |
+
+</details>
+
+<details open>
 <summary>📦 Hobi&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
 
@@ -87,17 +214,32 @@ Patches for apps I like.
 </details>
 
 <details open>
+<summary>📦 MacroDroid&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 5.65.9 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Enable Premium](#enable-premium) | Unlocks MacroDroid Pro, Use With Spoof App Signature |  |
+
+</details>
+
+<details open>
 <summary>📦 Momentum&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 1.8.3-play |
+| 1.9.2-play |
 | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Enable Premium](#enable-premium) | Unlocks Momentum Plus by forcing the RevenueCat "plus" entitlement check to true. |  |
+| [Enable Premium](#enable-premium) | Unlocks Momentum Plus by forcing the RevenueCat "plus" entitlement check and app-wide Plus state true. |  |
 
 </details>
 
@@ -162,32 +304,47 @@ Patches for apps I like.
 </details>
 
 <details open>
-<summary>📦 Gradient Weather&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<summary>📦 Fylo - File Manager&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 1.2.0 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Enable Premium (dev)](#enable-premium-dev) | Unlocks Gradient Weather Premium. Use With Spoof Install Source |  |
-
-</details>
-
-<details open>
-<summary>📦 Fylo — File Manager&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 2.1 |
-| :---: |
+| 1.9 | 2.1 | 2.9 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Enable Pro](#enable-pro) | Unlocks Fylo File Manager Pro |  |
+
+</details>
+
+<details open>
+<summary>📦 Smart Launcher&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 6.6 build 029 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Enable Pro](#enable-pro) | Enables Pro features. |  |
+
+</details>
+
+<details open>
+<summary>📦 Flud&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.2.2 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove Ads](#remove-ads) | Removes all ads in app |  |
 
 </details>
 
@@ -218,6 +375,112 @@ Patches for apps I like.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Unlock All Cameras](#unlock-all-cameras) | Unlocks every OldRoll camera and lifetime Pro, spoofs the app's signature/license verdict to "genuine", and disables the modified-app (anti-piracy) popup that otherwise closes the re-signed build on launch. |  |
+
+</details>
+
+<details open>
+<summary>📦 JEFIT&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 17.6.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Elite](#unlock-elite) | Unlocks JEFIT Elite features in app. |  |
+
+</details>
+
+<details open>
+<summary>📦 Photok&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.11.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Photok Pro](#unlock-photok-pro) | Unlocks Photok Pro features. |  |
+
+</details>
+
+<details open>
+<summary>📦 Automate&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.53.2 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Premium](#unlock-premium) | Removes the 30 running statement limit and unlocks Automate premium features. |  |
+
+</details>
+
+<details open>
+<summary>📦 ColorNote&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 4.9.4 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Premium](#unlock-premium) | Unlocks ColorNote premium by forcing license validity and subscription checks to return true. |  |
+
+</details>
+
+<details open>
+<summary>📦 Splitwise&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 26.7.3 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Pro](#unlock-pro) | Unlocks Splitwise Pro features (charts, receipt scanning, itemization, default splits, transaction import), forces Person.isPro()=true, and suppresses all upsell banners and paywall prompts in the Account, Activity, and Balances tabs. |  |
+
+</details>
+
+<details open>
+<summary>📦 Symfonium&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 15.0.1 | 15.1.0 | 16.0.0 | 14.0.0 TV | 15.1.0 TV |
+| :---: | :---: | :---: | :---: | :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock premium](#unlock-premium) | Unlocks all premium features. |  |
+
+</details>
+
+<details open>
+<summary>📦 what3words&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 5.11 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock premium](#unlock-premium) | Unlocks Live Scan, photo import and navigation. Chat and Voice AI are not included. |  |
+| [Use Mapbox map](#use-mapbox-map) | Draws the map with Mapbox instead of Google Maps. |  |
 
 </details>
 
