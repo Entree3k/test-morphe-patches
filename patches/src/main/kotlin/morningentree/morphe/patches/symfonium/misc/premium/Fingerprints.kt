@@ -5,6 +5,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 
 internal object LicenseKeyCheckFingerprint : Fingerprint(
     strings = listOf("S2V5Q2hlY2s="),
@@ -38,4 +39,28 @@ internal object TrialExpiryTextFingerprint : Fingerprint(
 internal object NativeVerdictHandlerFingerprint : Fingerprint(
     definingClass = "Lapp/symfonik/init/HandlerInitializable\$handler\$1;",
     name = "init",
+)
+
+/**
+ * License availability helper `(licenseType: Int, infiniteTrial: Boolean, webLicense: Boolean) -> Boolean`.
+ * Accepts the stored license types 0x2e (activated) and 0x3e (active standard trial).
+ */
+internal object TrialAvailabilityFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf("I", "Z", "Z"),
+    custom = { method, _ ->
+        val instructions = method.implementation?.instructions?.toList().orEmpty()
+        val literals = instructions
+            .mapNotNull { (it as? NarrowLiteralInstruction)?.narrowLiteral }
+            .toSet()
+        instructions.size <= 20 && 0x2e in literals && 0x3e in literals
+    },
+)
+
+/**
+ * Coroutine handling the welcome screen's trial buttons
+ * (logs "trial.ok" / "trial.expired" and calls the online trial-start endpoint).
+ */
+internal object WelcomeTrialActionFingerprint : Fingerprint(
+    strings = listOf("trial.ok"),
 )
