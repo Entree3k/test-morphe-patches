@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.88.0",
+  "version": "1.89.0",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1955,6 +1955,32 @@
           "targets": [
             {
               "version": "4.9.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium",
+      "description": "Unlocks Projectivy Launcher Premium",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spocky.projengmenu",
+          "name": "Projectivy Launcher",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F08029",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "4.74",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
